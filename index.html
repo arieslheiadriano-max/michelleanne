@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to my bebu</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: radial-gradient(circle, #1e3a8a, #0f172a); /* Deep night sky */
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #ffd700; /* Gold */
+            font-size: 3em;
+            text-shadow: 0 0 20px #ffd700;
+            animation: sparkle 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes sparkle {
+            from { text-shadow: 0 0 20px #ffd700; }
+            to { text-shadow: 0 0 40px #ffd700, 0 0 60px #ff4500; }
+        }
+        .story {
+            font-size: 1.2em;
+            margin: 20px auto;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .card {
+            width: 200px;
+            height: 200px;
+            perspective: 1000px; /* For 3D flip */
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+        .card-front {
+            background: #fff; /* White background for photo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .card-back {
+            background: linear-gradient(45deg, #ffd700, #ff4500);
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .card-back p {
+            font-size: 1.1em;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        /* Twinkling stars */
+        .star {
+            position: absolute;
+            color: #fff;
+            font-size: 1.5em;
+            animation: twinkle 2s infinite;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        /* Fireworks effect */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(2); opacity: 0.8; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+        /* Sleigh animation */
+        .sleigh {
+            position: absolute;
+            top: 10%;
+            left: -10%;
+            font-size: 2em;
+            animation: fly 10s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fly {
+            0% { left: -10%; }
+            100% { left: 110%; }
+        }
+        input {
+            padding: 10px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background: #ffd700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #ff4500;
+        }
+    </style>
+</head>
+<body>
+    <h1>Merry Christmas bebu!</h1>
+    <div class="story" id="story">
+        <p>enter your name first then click the photos to flip them.</p>
+    </div>
+    <input type="text" id="userName" placeholder="Enter your name">
+    <button onclick="startAdventure()">Start Adventure</button>
+    <div class="container" id="cards" style="display: none;">
+        <div class="card" onclick="flipCard(this, 0)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="c:\Users\Ariezlhei\Downloads\f229cbcd-c0c5-48e3-87dd-9a0fe8baefaf.jpg" alt="Christmas Gift 1">
+                </div>
+                <div class="card-back">
+                    <p id="msg1">Merry Chirstmas bebu, thank you that you came into my life and let's make more memories together.</p>
+                </div>
+            </div>
+        </div>
+        <div class="card" onclick="flipCard(this, 1)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="c:\Users\Ariezlhei\Downloads\bcb0fd15-64f1-4b7c-be08-1d499a376662.jpg" alt="Christmas Gift 2">
+                </div>
+                <div class="card-back">
+                    <p id="msg2">I'm so grateful that you are my partner. gawin natin lahat para lahat ng mga pinaplano natin ay matupad natin ng magkasama ha.</p>
+                </div>
+            </div>
+        </div>
+        <div class="card" onclick="flipCard(this, 2)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="c:\Users\Ariezlhei\Downloads\0165a18d-827d-473d-94be-0292e68857a1.jpg" alt="Christmas Gift 3">
+                </div>
+                <div class="card-back">
+                    <p id="msg3">ILOVEYOU SO MUCH BEBU. I WILL ALWAYS LOVE YOU AND CHOOSE NO MATTER WHAT HAPPENS. DEDMA SA LAHAT NG MGA BABAE. MERRY CHIRSTMAS PO ULIT</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sleigh">🛷</div>
+
+    <script>
+        let userName = '';
+        let flippedCount = 0;
+
+        function startAdventure() {
+            userName = document.getElementById('userName').value || 'Friend';
+            document.getElementById('story').innerHTML = `<p>Hello, ${userName}! Click the photos to flip them and reveal your personalized Christmas story.</p>`;
+            document.getElementById('cards').style.display = 'flex';
+            createStars();
+        }
+
+        function flipCard(card, index) {
+            card.classList.add('flipped');
+            createFireworks(card);
+            flippedCount++;
+            // Update story based on progress
+            if (flippedCount === 1) {
+                document.getElementById('story').innerHTML = `<p>${userName}, you've flipped the first photo! Feel the magic growing...</p>`;
+            } else if (flippedCount === 2) {
+                document.getElementById('story').innerHTML = `<p>Halfway through, ${userName}! The holiday spirit is alive!</p>`;
+            } else if (flippedCount === 3) {
+                document.getElementById('story').innerHTML = `<p>Congratulations, ${userName}! Your adventure is complete. Merry Christmas!</p>`;
+                // Optional: Play final sound or animation
+            }
+        }
+
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '⭐';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        function createFireworks(card) {
+            for (let i = 0; i < 15; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = (card.offsetLeft + Math.random() * card.offsetWidth) + 'px';
+                firework.style.top = (card.offsetTop + Math.random() * card.offsetHeight) + 'px';
+                firework.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(firework);
+                setTimeout(() => firework.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
